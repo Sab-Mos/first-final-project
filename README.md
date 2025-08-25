@@ -8,29 +8,40 @@ The goal is to validate key user journeys across desktop and mobile layouts.
 ## Project Structure
 
 ```
-ge.tbc.testautomation
+first-final-project/
 │
-├── data
-│   └── Constants.java              # URLs, test data, device parameters
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── ge.tbc.testautomation/
+│   │           ├── data/
+│   │           │   └── Constants.java              # URLs, test data, device parameters
+│   │           │
+│   │           ├── pages/
+│   │           │   ├── CommonPage.java             # Shared page elements (search, navigation, etc.)
+│   │           │   ├── MapPage.java                # Map-specific web elements
+│   │           │   └── HomePage.java               # Home page elements
+│   │           │
+│   │           ├── steps/
+│   │           │   ├── CommonSteps.java            # Reusable business actions
+│   │           │   └── MapSteps.java               # Map-specific interactions
+│   │           │
+│   │           └── runners/
+│   │               └── BaseTest.java               # Test configuration & device handling
+│   │
+│   └── test/
+│       └── java/
+│           └── ge.tbc.testautomation.tests/
+│               ├── SearchResultsTest.java          # Search functionality tests
+│               ├── MapTest.java                    # Map display & interaction tests
+│               ├── TabsFiltersTest.java            # Tab switching & filtering tests
+│               ├── GlobalNavigationTest.java       # Site-wide navigation tests
+│               └── ExchangeTest.java               # Exchange rate functionality tests
 │
-├── pages
-│   ├── CommonPage.java             # Page elements (search, map, etc.)
-│   ├── MapPage.java
-│   └── HomePage.java
-│
-├── steps
-│   ├── CommonSteps.java            # Reusable actions (open page, search, accept cookies)
-│   └── MapSteps.java
-│
-├── runners
-│   └── BaseTest.java               # Test setup, device handling (desktop/mobile)
-│
-└── tests
-    ├── SearchResultsTest.java
-    ├── MapTest.java
-    ├── TabsFiltersTest.java
-    ├── GlobalNavigationTest.java
-    └── ExchangeTest.java
+├── testng.xml                                      # TestNG suite configuration
+├── pom.xml                                         # Maven dependencies & build config
+├── README.md                                       # Project documentation
+└── .gitignore                                      # Git ignore patterns
 ```
 
 ---
